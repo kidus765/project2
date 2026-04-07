@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telebirr Payment Store</title>
+    <!-- EmailJS SDK -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    
+    <style>
+        :root {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-main: #ffffff;
+            --text-muted: #b0b0b0;
+            --accent-blue: #007bff;
+            --accent-blue-hover: #0056b3;
+            --success: #28a745;
+            --danger: #dc3545;
+            --border-color: #333;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            --radius: 8px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- Layout & Typography --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+        }
+
+        header {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent-blue);
+            text-decoration: none;
+        }
+
+        main {
+            flex: 1;
+            padding: 2rem 0;
+        }
+
+        h1, h2, h3 {
+            margin-bottom: 1rem;
+        }
+
+        .text-center { text-align: center; }
+        .text-blue { color: var(--accent-blue); }
+        .text-muted { color: var(--text-muted); }
+
+        /* --- Buttons --- */
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: var(--accent-blue);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-blue-hover);
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--accent-blue);
+        }
+        
+        .btn-outline:hover {
+            background: rgba(0, 123, 255, 0.1);
+        }
+
+        /* --- Product Grid --- */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .product-card {
+            background-color: var(--card-bg);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background-color: #333;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-price {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: var(--accent-blue);
+            margin: 0.5rem 0;
+        }
+
+        .product-actions {
+            margin-top: auto;
+        }
+
+        /* --- Payment Page View (Hidden by default) --- */
+        .view-section {
+            display: none; /* Controlled by JS */
+            animation: fadeIn 0.4s ease;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .payment-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .merchant-details {
+            background: rgba(0, 123, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            text-align: center;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--accent-blue);
+        }
+
+        .phone-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--success);
+            letter-spacing: 2px;
+            margin: 10px 0;
+            font-family: monospace;
+        }
+
+        .instruction-steps {
+            text-align: left;
+            margin-bottom: 2rem;
+            background: #252525;
+            padding: 1rem;
+            border-radius: var(--radius);
+        }
+
+        .instruction-steps ol {
+            padding-left: 20px;
+        }
+        
+        .instruction-steps li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- Confirmation Form --- */
+        .confirm-form {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+            display: none; /* Hidden until "I Have Paid" is clicked */
+        }
+        
+        .confirm-form.visible {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            background-color: #121212;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            color: white;
+            font-size: 1rem;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+        }
+
+        .file-upload-wrapper {
+            position: relative;
+            margin-bottom: 1rem;
+        }
+
+        .warning-text {
+            color: var(--danger);
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            text-align: center;
+        }
+
+        /* --- Toast Notification --- */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--card-bg);
+            border-left: 4px solid var(--accent-blue);
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            max-width: 300px;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast.success { border-color: var(--success); }
+        .toast.error { border-color: var(--danger); }
+
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .phone-number { font-size: 1.5rem; }
+            .payment-container { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo" onclick="app.showStore()">TelebirrStore</a>
+                <button class="btn btn-outline" style="padding: 8px 16px; font-size: 0.9rem;" onclick="app.showStore()">Home</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <!-- SECTION 1: Product Storefront -->
+        <section id="store-view" class="view-section active">
+            <div class="text-center" style="margin-bottom: 3rem;">
+                <h1>Premium Digital Products</h1>
+                <p class="text-muted">Select a product and pay securely with Telebirr.</p>
+            </div>
+
+            <div class="products-grid" id="products-grid">
+                <!-- Products will be injected here via JS -->
+            </div>
+        </section>
+
+        <!-- SECTION 2: Payment Instructions -->
+        <section id="payment-view" class="view-section">
+            <div class="payment-container">
+                <div class="text-center">
+                    <h2>Checkout</h2>
+                    <p class="text-muted">Complete your purchase for: <span id="checkout-product-name" class="text-blue">Product</span></p>
+                    <h3 id="checkout-amount" class="text-blue">ETB 0.00</h3>
+                </div>
+
+                <div class="merchant-details">
+                    <p>Pay using Telebirr</p>
+                    <div class="phone-number">0900667569</div>
+                    <p>Account Name: Merchant Name</p>
+                </div>
+
+                <div class="instruction-steps">
+                    <h4>📲 Payment Instructions:</h4>
+                    <ol>
+                        <li>Open <strong>Telebirr</strong> App.</li>
+                        <li>Click <strong>Send Money</strong>.</li>
+                        <li>Enter number: <strong>0900667569</strong></li>
+                        <li>Enter the exact amount shown above.</li>
+                        <li>Confirm and send payment.</li>
+                        <li>Return here and click <strong>"I Have Paid"</strong>.</li>
+                    </ol>
+                </div>
+
+                <button id="btn-have-paid" class="btn btn-full">I Have Paid</button>
+
+                <!-- Confirmation Form -->
+                <div id="confirmation-form" class="confirm-form">
+                    <h3 class="text-center" style="margin-bottom: 1rem;">Confirm Payment</h3>
+                    <form id="payment-form">
+                        <input type="hidden" id="input-product-name">
+                        <input type="hidden" id="input-amount">
+
+                        <div class="form-group">
+                            <label for="input-name">Full Name</label>
+                            <input type="text" id="input-name" class="form-control" placeholder="John Doe" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="input-phone">Phone Number (Used for Payment)</label>
+                            <input type="tel" id="input-phone" class="form-control" placeholder="0911..." required pattern="[0-9]{9,15}">
+                            <small class="text-muted" style="font-size: 0.8rem;">Used for verification</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="input-screenshot" class="btn btn-outline btn-full" style="text-align: center; cursor: pointer;">
+                                📸 Upload Payment Screenshot (Optional)
+                            </label>
+                            <input type="file" id="input-screenshot" accept="image/*" style="display: none;">
+                            <small id="file-name" class="text-blue" style="display: block; margin-top: 5px; font-size: 0.9rem;"></small>
+                        </div>
+
+                        <button type="submit" class="btn btn-full">Submit Payment Details</button>
+                        <p class="warning-text">⚠️ Fake claims will be rejected. We verify all transactions.</p>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2023 TelebirrStore. All rights reserved.</p>
+        <p class="text-muted" style="font-size: 0.8rem; margin-top: 5px;">Support: pedu0817@gmail.com</p>
+    </footer>
+
+    <!-- Toast Notification Element -->
+    <div id="toast" class="toast">
+        <h4 id="toast-title">Message</h4>
+        <p id="toast-message" class="text-muted">Details here</p>
+    </div>
+
+    <script>
+        /**
+         * APPLICATION LOGIC
+         */
+        const app = {
+            // Data
+            products: [
+                {
+                    id: 1,
+                    name: "Premium Data Plan (50GB)",
+                    price: 500,
+                    image: "https://picsum.photos/seed/data1/400/300"
+                },
+                {
+                    id: 2,
+                    name: "Online Course Access",
+                    price: 1200,
+                    image: "https://picsum.photos/seed/course2/400/300"
+                },
+                {
+                    id: 3,
+                    name: "Digital Gift Card",
+                    price: 300,
+                    image: "https://picsum.photos/seed/gift3/400/300"
+                },
+                {
+                    id: 4,
+                    name: "Software License Key",
+                    price: 2500,
+                    image: "https://picsum.photos/seed/soft4/400/300"
+                }
+            ],
+            
+            // Current transaction state
+            currentTransaction: {
+                productName: '',
+                amount: 0
+            },
+
+            // Initialize
+            init: function() {
+                this.renderProducts();
+                this.setupEventListeners();
+                
+                // Initialize EmailJS with YOUR public key
+                // IMPORTANT: Replace 'YOUR_PUBLIC_KEY' with your actual EmailJS Public Key
+                try {
+                    emailjs.init("YOUR_PUBLIC_KEY"); 
+                } catch (e) {
+                    console.warn("EmailJS not initialized. Please add your Public Key.");
+                }
+            },
+
+            // Render Product Grid
+            renderProducts: function() {
+                const grid = document.getElementById('products-grid');
+                grid.innerHTML = this.products.map(product => `
+                    <div class="product-card">
+                        <img src="${product.image}" alt="${product.name}" class="product-image">
+                        <div class="product-info">
+                            <h3>${product.name}</h3>
+                            <div class="product-price">ETB ${product.price}</div>
+                            <div class="product-actions">
+                                <button class="btn btn-full" onclick="app.startCheckout(${product.id})">
+                                    Pay with Telebirr
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            },
+
+            // Setup Event Listeners
+            setupEventListeners: function() {
+                // "I Have Paid" button toggles the form
+                document.getElementById('btn-have-paid').addEventListener('click', () => {
+                    const form = document.getElementById('confirmation-form');
+                    const btn = document.getElementById('btn-have-paid');
+                    
+                    if (form.classList.contains('visible')) {
+                        form.classList.remove('visible');
+                        btn.textContent = "I Have Paid";
+                    } else {
+                        form.classList.add('visible');
+                        btn.textContent = "Cancel";
+                        // Scroll to form
+                        form.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+
+                // File input change handler for file name display
+                document.getElementById('input-screenshot').addEventListener('change', function(e) {
+                    const fileNameDisplay = document.getElementById('file-name');
+                    if (this.files && this.files.length > 0) {
+                        fileNameDisplay.textContent = "Selected: " + this.files[0].name;
+                        fileNameDisplay.style.color = "var(--success)";
+                    } else {
+                        fileNameDisplay.textContent = "";
+                    }
+                });
+
+                // Form Submission
+                document.getElementById('payment-form').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.submitPayment();
+                });
+            },
+
+            // Navigation: Switch to Payment View
+            showStore: function() {
+                document.getElementById('store-view').classList.add('active');
+                document.getElementById('payment-view').classList.remove('active');
+                window.scrollTo(0,0);
+            },
+
+            // Navigation: Switch to Payment View with Data
+            showPayment: function() {
+                document.getElementById('store-view').classList.remove('active');
+                document.getElementById('payment-view').classList.add('active');
+                window.scrollTo(0,0);
+            },
+
+            // Action: User clicked Buy
+            startCheckout: function(productId) {
+                const product = this.products.find(p => p.id === productId);
+                if (!product) return;
+
+                this.currentTransaction = {
+                    productName: product.name,
+                    amount: product.price
+                };
+
+                // Update Payment View DOM
+                document.getElementById('checkout-product-name').textContent = product.name;
+                document.getElementById('checkout-amount').textContent = `ETB ${product.price}`;
+                document.getElementById('input-product-name').value = product.name;
+                document.getElementById('input-amount').value = product.price;
+
+                // Switch view
+                this.showPayment();
+            },
+
+            // Action: Submit Form & Email
+            submitPayment: function() {
+                const name = document.getElementById('input-name').value;
+                const phone = document.getElementById('input-phone').value;
+                const productName = this.currentTransaction.productName;
+                const amount = this.currentTransaction.amount;
+                const fileInput = document.getElementById('input-screenshot');
+                
+                // Basic validation
+                if (!name || !phone) {
+                    this.showToast('Error', 'Please fill in all required fields.', 'error');
+                    return;
+                }
+
+                // Prepare Email Params
+                const templateParams = {
+                    to_email: "pedu0817@gmail.com",
+                    customer_name: name,
+                    customer_phone: phone,
+                    product_name: productName,
+                    amount: amount,
+                    message: `Customer claims Telebirr payment sent to 0900667569`,
+                    has_screenshot: fileInput.files.length > 0 ? "Yes" : "No"
+                };
+
+                // Show loading state on button
+                const submitBtn = document.querySelector('#payment-form button[type="submit"]');
+                const originalText = submitBtn.textContent;
+                submitBtn.textContent = "Processing...";
+                submitBtn.disabled = true;
+
+                // Send Email
+                // SERVICE_ID and TEMPLATE_ID must be configured in your EmailJS dashboard
+                emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', templateParams)
+                    .then(function() {
+                        app.showToast('Success', 'Payment received! We will verify your transaction shortly.', 'success');
+                        // Reset form after delay
+                        setTimeout(() => {
+                            app.showStore();
+                            document.getElementById('payment-form').reset();
+                            document.getElementById('confirmation-form').classList.remove('visible');
+                            document.getElementById('btn-have-paid').textContent = "I Have Paid";
+                            document.getElementById('file-name').textContent = "";
+                        }, 3000);
+                    }, function(error) {
+                        console.error('FAILED...', error);
+                        // Fallback for demo purposes if keys aren't set
+                        app.showToast('Demo Mode', 'EmailJS not configured. (Simulated Success)', 'success');
+                         setTimeout(() => {
+                            app.showStore();
+                            document.getElementById('payment-form').reset();
+                        }, 2000);
+                    })
+                    .finally(() => {
+                        submitBtn.textContent = originalText;
+                        submitBtn.disabled = false;
+                    });
+            },
+
+            // UI Helper: Toast Notification
+            showToast: function(title, message, type) {
+                const toast = document.getElementById('toast');
+                document.getElementById('toast-title').textContent = title;
+                document.getElementById('toast-message').textContent = message;
+                
+                toast.className = `toast show ${type}`;
+                
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 4000);
+            }
+        };
+
+        // Run App
+        document.addEventListener('DOMContentLoaded', () => {
+            app.init();
+        });
+
+    </script>
+</body>
+</html>
