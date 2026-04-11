@@ -3,314 +3,298 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Telebirr Payment Store</title>
-    <!-- EmailJS SDK -->
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
-    
+    <title>Shadow Order | Blue & White</title>
     <style>
+        /* =========================================
+           STYLE.CSS (OPTIMIZED FOR PC RESPONSIVENESS)
+           ========================================= */
+        
         :root {
-            --bg-color: #121212;
-            --card-bg: #1e1e1e;
-            --text-main: #ffffff;
-            --text-muted: #b0b0b0;
-            --accent-blue: #007bff;
-            --accent-blue-hover: #0056b3;
-            --success: #28a745;
-            --danger: #dc3545;
-            --border-color: #333;
-            --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
-            --radius: 8px;
+            --bg-color: #f0f4f8;         /* Light Blue-Grey Background */
+            --card-bg: #ffffff;          /* White Cards */
+            --text-main: #1a365d;        /* Dark Blue Text */
+            --text-muted: #4a5568;       /* Grey Text */
+            --accent: #3182ce;           /* Bright Blue */
+            --accent-hover: #2b6cb0;     /* Darker Blue */
+            --border: #e2e8f0;           /* Light Grey Border */
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --transition: all 0.3s ease;
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
 
         body {
             background-color: var(--bg-color);
             color: var(--text-main);
-            line-height: 1.6;
-            min-height: 100vh;
             display: flex;
             flex-direction: column;
+            min-height: 100vh;
         }
 
-        /* --- Layout & Typography --- */
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 0 20px;
-            width: 100%;
-        }
-
+        /* --- Header --- */
         header {
-            background-color: var(--card-bg);
-            border-bottom: 1px solid var(--border-color);
-            padding: 1rem 0;
+            background: #ffffff;
+            border-bottom: 1px solid var(--border);
+            padding: 15px 40px; /* More horizontal padding on PC */
             position: sticky;
             top: 0;
             z-index: 100;
-        }
-
-        nav {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
         }
 
         .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: var(--accent-blue);
-            text-decoration: none;
+            font-size: 1.8rem; /* Larger logo on PC */
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
         }
 
-        main {
-            flex: 1;
-            padding: 2rem 0;
-        }
-
-        h1, h2, h3 {
-            margin-bottom: 1rem;
-        }
-
-        .text-center { text-align: center; }
-        .text-blue { color: var(--accent-blue); }
-        .text-muted { color: var(--text-muted); }
-
-        /* --- Buttons --- */
-        .btn {
-            display: inline-block;
-            padding: 12px 24px;
-            background-color: var(--accent-blue);
+        .btn-contact-nav {
+            background: var(--accent);
             color: white;
             border: none;
-            border-radius: var(--radius);
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+        .btn-contact-nav:hover { background: var(--accent-hover); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(49, 130, 206, 0.3); }
+
+        /* --- Navigation --- */
+        .nav-scroller {
+            background: #ffffff;
+            border-bottom: 1px solid var(--border);
+            padding: 15px 0;
+            overflow-x: auto;
+            white-space: nowrap;
+            box-shadow: 0 4px 6px -6px rgba(0,0,0,0.1);
+        }
+
+        .nav-container { 
+            display: flex; 
+            justify-content: center; 
+            gap: 10px; /* Space between buttons */
+            padding: 0 20px;
+            max-width: 1400px; /* Limit nav width on huge screens */
+            margin: 0 auto;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 10px 24px; /* Larger buttons for PC */
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .nav-btn:hover { 
+            color: var(--accent); 
+            border-color: var(--accent);
+            background: #ebf8ff; 
+        }
+
+        .nav-btn.active {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+            box-shadow: 0 4px 6px rgba(49, 130, 206, 0.2);
+        }
+
+        /* --- Main Content --- */
+        main { 
+            max-width: 1280px; /* Slightly wider for PC */
+            margin: 30px auto; 
+            padding: 0 20px; 
+            flex: 1; 
+            width: 100%;
+        }
+
+        .store-section { display: none; animation: fadeIn 0.5s ease; }
+        .store-section.active { display: block; }
+
+        .section-title {
+            margin-bottom: 30px;
+            font-size: 2rem; /* Bigger title on PC */
+            color: var(--text-main);
+            border-left: 6px solid var(--accent);
+            padding-left: 20px;
+            background: #fff;
+            padding: 15px 25px;
+            border-radius: 0 12px 12px 0;
+            box-shadow: var(--shadow);
+        }
+
+        /* --- Grid System (RESPONSIVE PC FIX) --- */
+        .grid { 
+            display: grid; 
+            gap: 25px; /* More space on PC */
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover { 
+            transform: translateY(-8px); 
+            box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.1); 
+            border-color: var(--accent); 
+        }
+
+        .card-img { 
+            width: 100%; 
+            height: 220px; /* Taller images on PC */
+            object-fit: cover; 
+            background-color: #edf2f7; 
+        }
+
+        .card-body { padding: 20px; display: flex; flex-direction: column; flex-grow: 1; }
+        .product-name { font-size: 1.25rem; font-weight: 700; margin-bottom: 8px; color: var(--text-main); }
+        .product-desc { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 20px; flex-grow: 1; line-height: 1.5; }
+        .product-price { font-size: 1.4rem; color: var(--accent); font-weight: 800; margin-bottom: 20px; }
+
+        .btn-order {
+            width: 100%;
+            padding: 14px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
             font-size: 1rem;
             cursor: pointer;
-            transition: background 0.3s ease;
-            text-decoration: none;
-            font-weight: 600;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
+        .btn-order:hover { background: var(--accent-hover); }
 
-        .btn:hover {
-            background-color: var(--accent-blue-hover);
-        }
-
-        .btn-full {
-            width: 100%;
-        }
-
-        .btn-outline {
-            background: transparent;
-            border: 2px solid var(--accent-blue);
-        }
-        
-        .btn-outline:hover {
-            background: rgba(0, 123, 255, 0.1);
-        }
-
-        /* --- Product Grid --- */
-        .products-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-
-        .product-card {
-            background-color: var(--card-bg);
-            border-radius: var(--radius);
-            overflow: hidden;
-            box-shadow: var(--shadow);
-            transition: transform 0.2s;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .product-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .product-image {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-            background-color: #333;
-        }
-
-        .product-info {
-            padding: 1.5rem;
-            display: flex;
-            flex-direction: column;
-            flex-grow: 1;
-        }
-
-        .product-price {
-            font-size: 1.25rem;
-            font-weight: bold;
-            color: var(--accent-blue);
-            margin: 0.5rem 0;
-        }
-
-        .product-actions {
-            margin-top: auto;
-        }
-
-        /* --- Payment Page View (Hidden by default) --- */
-        .view-section {
-            display: none; /* Controlled by JS */
-            animation: fadeIn 0.4s ease;
-        }
-
-        .view-section.active {
-            display: block;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .payment-container {
-            max-width: 600px;
-            margin: 0 auto;
-            background: var(--card-bg);
-            padding: 2rem;
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-            border: 1px solid var(--border-color);
-        }
-
-        .merchant-details {
-            background: rgba(0, 123, 255, 0.1);
-            padding: 1.5rem;
-            border-radius: var(--radius);
-            text-align: center;
-            margin-bottom: 1.5rem;
-            border: 1px solid var(--accent-blue);
-        }
-
-        .phone-number {
-            font-size: 2rem;
-            font-weight: bold;
-            color: var(--success);
-            letter-spacing: 2px;
-            margin: 10px 0;
-            font-family: monospace;
-        }
-
-        .instruction-steps {
-            text-align: left;
-            margin-bottom: 2rem;
-            background: #252525;
-            padding: 1rem;
-            border-radius: var(--radius);
-        }
-
-        .instruction-steps ol {
-            padding-left: 20px;
-        }
-        
-        .instruction-steps li {
-            margin-bottom: 0.5rem;
-        }
-
-        /* --- Confirmation Form --- */
-        .confirm-form {
-            margin-top: 2rem;
-            padding-top: 2rem;
-            border-top: 1px solid var(--border-color);
-            display: none; /* Hidden until "I Have Paid" is clicked */
-        }
-        
-        .confirm-form.visible {
-            display: block;
-            animation: slideDown 0.3s ease;
-        }
-
-        @keyframes slideDown {
-            from { opacity: 0; transform: translateY(-10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .form-group {
-            margin-bottom: 1rem;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 0.5rem;
-            color: var(--text-muted);
-        }
-
-        .form-control {
-            width: 100%;
-            padding: 12px;
-            background-color: #121212;
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius);
+        /* --- Footer --- */
+        footer {
+            background: var(--accent);
             color: white;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 80px;
+            border-top: 5px solid var(--accent-hover);
+        }
+        footer p { font-size: 1.1rem; }
+
+        /* --- Modals --- */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            display: flex; justify-content: center; align-items: center;
+            z-index: 1000; opacity: 0; pointer-events: none; transition: opacity 0.3s;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+        .modal {
+            background: #ffffff; width: 90%; max-width: 500px;
+            padding: 40px; border-radius: 16px; position: relative;
+            transform: scale(0.95); transition: transform 0.3s;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .modal-overlay.open .modal { transform: scale(1); }
+
+        .close-btn {
+            position: absolute; top: 20px; right: 20px;
+            background: none; border: none; color: var(--text-muted);
+            font-size: 2rem; cursor: pointer; line-height: 1;
+        }
+        .close-btn:hover { color: var(--accent); }
+
+        .modal h2 { margin-bottom: 25px; color: var(--accent); border-bottom: 2px solid #edf2f7; padding-bottom: 15px; font-size: 1.5rem; }
+
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-size: 0.95rem; color: var(--text-main); font-weight: 600; }
+        
+        .form-control {
+            width: 100%; padding: 12px 15px; background: #f7fafc;
+            border: 1px solid var(--border); color: var(--text-main); border-radius: 8px;
             font-size: 1rem;
         }
 
-        .form-control:focus {
-            outline: none;
-            border-color: var(--accent-blue);
-        }
+        .form-control:focus { border-color: var(--accent); outline: none; background: #fff; box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.2); }
+        textarea.form-control { resize: vertical; min-height: 100px; }
 
-        .file-upload-wrapper {
-            position: relative;
-            margin-bottom: 1rem;
+        .btn-submit {
+            width: 100%; padding: 15px; background: var(--accent); color: white;
+            border: none; border-radius: 8px; font-size: 1.1rem; font-weight: bold;
+            cursor: pointer; margin-top: 10px;
         }
+        .btn-submit:hover { background: var(--accent-hover); }
 
-        .warning-text {
-            color: var(--danger);
-            font-size: 0.85rem;
-            margin-top: 0.5rem;
-            text-align: center;
-        }
-
-        /* --- Toast Notification --- */
+        /* --- Toast --- */
         .toast {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            background-color: var(--card-bg);
-            border-left: 4px solid var(--accent-blue);
-            padding: 1rem 1.5rem;
-            border-radius: var(--radius);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
-            transform: translateY(100px);
-            opacity: 0;
-            transition: all 0.3s ease;
-            z-index: 1000;
-            max-width: 300px;
+            position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+            background: #2d3748; color: white; padding: 15px 30px;
+            border-radius: 50px; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+            display: none; z-index: 2000; font-size: 1.1rem;
         }
 
-        .toast.show {
-            transform: translateY(0);
-            opacity: 1;
+        /* --- Animation --- */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* =========================================
+           RESPONSIVE MEDIA QUERIES (THE FIX)
+           ========================================= */
+
+        /* Smartwatch / Tiny Mobile */
+        @media (max-width: 320px) {
+            .logo { font-size: 1.2rem; }
+            .nav-btn { padding: 6px 10px; font-size: 0.8rem; }
+            .grid { grid-template-columns: 1fr; }
+            .card-img { height: 180px; }
+            main { padding: 0 10px; }
         }
 
-        .toast.success { border-color: var(--success); }
-        .toast.error { border-color: var(--danger); }
-
-        footer {
-            text-align: center;
-            padding: 2rem 0;
-            border-top: 1px solid var(--border-color);
-            color: var(--text-muted);
-            font-size: 0.9rem;
+        /* Mobile */
+        @media (min-width: 321px) and (max-width: 767px) {
+            .nav-container { justify-content: flex-start; } /* Allow scroll on mobile */
+            .grid { grid-template-columns: repeat(2, 1fr); gap: 15px; }
+            .card-img { height: 200px; }
+            header { padding: 15px 20px; flex-direction: column; gap: 10px; }
         }
 
-        /* Responsive */
-        @media (max-width: 600px) {
-            .phone-number { font-size: 1.5rem; }
-            .payment-container { padding: 1.5rem; }
+        /* Tablet */
+        @media (min-width: 768px) and (max-width: 1023px) {
+            .grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        /* PC / DESKTOP (IMPORTANT FIX) */
+        @media (min-width: 1024px) {
+            /* Force exactly 4 columns on PC */
+            .grid { grid-template-columns: repeat(4, 1fr); }
+            
+            /* Ensure header stays nice and wide but centered */
+            header { padding: 15px 50px; }
+            
+            /* Remove scrollbar from nav on PC since it fits */
+            .nav-scroller { overflow: visible; }
+        }
+
+        /* Ultra Wide Monitor */
+        @media (min-width: 1600px) {
+            main { max-width: 1500px; }
         }
     </style>
 </head>
@@ -318,323 +302,425 @@
 
     <!-- Header -->
     <header>
-        <div class="container">
-            <nav>
-                <a href="#" class="logo" onclick="app.showStore()">TelebirrStore</a>
-                <button class="btn btn-outline" style="padding: 8px 16px; font-size: 0.9rem;" onclick="app.showStore()">Home</button>
-            </nav>
-        </div>
+        <div class="logo">Shadow Order</div>
+        <button class="btn-contact-nav" onclick="openContactModal()">✉️ Contact Us</button>
     </header>
 
-    <main class="container">
-        
-        <!-- SECTION 1: Product Storefront -->
-        <section id="store-view" class="view-section active">
-            <div class="text-center" style="margin-bottom: 3rem;">
-                <h1>Premium Digital Products</h1>
-                <p class="text-muted">Select a product and pay securely with Telebirr.</p>
-            </div>
-
-            <div class="products-grid" id="products-grid">
-                <!-- Products will be injected here via JS -->
-            </div>
-        </section>
-
-        <!-- SECTION 2: Payment Instructions -->
-        <section id="payment-view" class="view-section">
-            <div class="payment-container">
-                <div class="text-center">
-                    <h2>Checkout</h2>
-                    <p class="text-muted">Complete your purchase for: <span id="checkout-product-name" class="text-blue">Product</span></p>
-                    <h3 id="checkout-amount" class="text-blue">ETB 0.00</h3>
-                </div>
-
-                <div class="merchant-details">
-                    <p>Pay using Telebirr</p>
-                    <div class="phone-number">0900667569</div>
-                    <p>Account Name: Merchant Name</p>
-                </div>
-
-                <div class="instruction-steps">
-                    <h4>📲 Payment Instructions:</h4>
-                    <ol>
-                        <li>Open <strong>Telebirr</strong> App.</li>
-                        <li>Click <strong>Send Money</strong>.</li>
-                        <li>Enter number: <strong>0900667569</strong></li>
-                        <li>Enter the exact amount shown above.</li>
-                        <li>Confirm and send payment.</li>
-                        <li>Return here and click <strong>"I Have Paid"</strong>.</li>
-                    </ol>
-                </div>
-
-                <button id="btn-have-paid" class="btn btn-full">I Have Paid</button>
-
-                <!-- Confirmation Form -->
-                <div id="confirmation-form" class="confirm-form">
-                    <h3 class="text-center" style="margin-bottom: 1rem;">Confirm Payment</h3>
-                    <form id="payment-form">
-                        <input type="hidden" id="input-product-name">
-                        <input type="hidden" id="input-amount">
-
-                        <div class="form-group">
-                            <label for="input-name">Full Name</label>
-                            <input type="text" id="input-name" class="form-control" placeholder="John Doe" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="input-phone">Phone Number (Used for Payment)</label>
-                            <input type="tel" id="input-phone" class="form-control" placeholder="0911..." required pattern="[0-9]{9,15}">
-                            <small class="text-muted" style="font-size: 0.8rem;">Used for verification</small>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="input-screenshot" class="btn btn-outline btn-full" style="text-align: center; cursor: pointer;">
-                                📸 Upload Payment Screenshot (Optional)
-                            </label>
-                            <input type="file" id="input-screenshot" accept="image/*" style="display: none;">
-                            <small id="file-name" class="text-blue" style="display: block; margin-top: 5px; font-size: 0.9rem;"></small>
-                        </div>
-
-                        <button type="submit" class="btn btn-full">Submit Payment Details</button>
-                        <p class="warning-text">⚠️ Fake claims will be rejected. We verify all transactions.</p>
-                    </form>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <footer>
-        <p>&copy; 2023 TelebirrStore. All rights reserved.</p>
-        <p class="text-muted" style="font-size: 0.8rem; margin-top: 5px;">Support: pedu0817@gmail.com</p>
-    </footer>
-
-    <!-- Toast Notification Element -->
-    <div id="toast" class="toast">
-        <h4 id="toast-title">Message</h4>
-        <p id="toast-message" class="text-muted">Details here</p>
+    <!-- Navigation -->
+    <div class="nav-scroller">
+        <div class="nav-container">
+            <button class="nav-btn active" onclick="switchStore('website', this)">Website Store</button>
+            <button class="nav-btn" onclick="switchStore('shoes', this)">Shoes Store</button>
+            <button class="nav-btn" onclick="switchStore('phone', this)">Phone Store</button>
+            <button class="nav-btn" onclick="switchStore('laptop', this)">Laptop Store</button>
+            <button class="nav-btn" onclick="switchStore('clothes', this)">Clothes Store</button>
+            <button class="nav-btn" onclick="switchStore('accessories', this)">Accessories Store</button>
+            <button class="nav-btn" onclick="switchStore('electronics', this)">Electronics Store</button>
+            <button class="nav-btn" onclick="switchStore('jersey', this)">Jersey Store</button>
+        </div>
     </div>
 
+    <main>
+        <!-- ================= WEBSITE STORE ================= -->
+        <section id="website" class="store-section active">
+            <h2 class="section-title">Website Store</h2>
+            <div class="grid">
+                <div class="card"><img src="https://picsum.photos/seed/web1/300/200" class="card-img"><div class="card-body"><div class="product-name">Corporate Portal</div><div class="product-desc">Professional business layout.</div><div class="product-price">$500</div><button class="btn-order" onclick="openOrderModal('Corporate Portal')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/web2/300/200" class="card-img"><div class="card-body"><div class="product-name">E-Shop Basic</div><div class="product-desc">Simple online store.</div><div class="product-price">$450</div><button class="btn-order" onclick="openOrderModal('E-Shop Basic')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/web3/300/200" class="card-img"><div class="card-body"><div class="product-name">Portfolio Pro</div><div class="product-desc">Showcase your work.</div><div class="product-price">$300</div><button class="btn-order" onclick="openOrderModal('Portfolio Pro')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/web4/300/200" class="card-img"><div class="card-body"><div class="product-name">Blog Starter</div><div class="product-desc">Clean writing platform.</div><div class="product-price">$200</div><button class="btn-order" onclick="openOrderModal('Blog Starter')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/web5/300/200" class="card-img"><div class="card-body"><div class="product-name">Landing Page</div><div class="product-desc">High conversion single page.</div><div class="product-price">$350</div><button class="btn-order" onclick="openOrderModal('Landing Page')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/web6/300/200" class="card-img"><div class="card-body"><div class="product-name">Forum Template</div><div class="product-desc">Community discussion board.</div><div class="product-price">$600</div><button class="btn-order" onclick="openOrderModal('Forum Template')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/web7/300/200" class="card-img"><div class="card-body"><div class="product-name">News Portal</div><div class="product-desc">Magazine style layout.</div><div class="product-price">$550</div><button class="btn-order" onclick="openOrderModal('News Portal')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/web8/300/200" class="card-img"><div class="card-body"><div class="product-name">Restaurant Menu</div><div class="product-desc">Digital dining experience.</div><div class="product-price">$250</div><button class="btn-order" onclick="openOrderModal('Restaurant Menu')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/web9/300/200" class="card-img"><div class="card-body"><div class="product-name">Gym Site</div><div class="product-desc">Fitness center layout.</div><div class="product-price">$400</div><button class="btn-order" onclick="openOrderModal('Gym Site')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/web10/300/200" class="card-img"><div class="card-body"><div class="product-name">Agency Dark</div><div class="product-desc">Sleek creative agency.</div><div class="product-price">$700</div><button class="btn-order" onclick="openOrderModal('Agency Dark')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/web11/300/200" class="card-img"><div class="card-body"><div class="product-name">School System</div><div class="product-desc">Educational platform.</div><div class="product-price">$800</div><button class="btn-order" onclick="openOrderModal('School System')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/web12/300/200" class="card-img"><div class="card-body"><div class="product-name">Hotel Booking</div><div class="product-desc">Reservation system.</div><div class="product-price">$650</div><button class="btn-order" onclick="openOrderModal('Hotel Booking')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/web13/300/200" class="card-img"><div class="card-body"><div class="product-name">Doctor Profile</div><div class="product-desc">Medical practice site.</div><div class="product-price">$320</div><button class="btn-order" onclick="openOrderModal('Doctor Profile')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/web14/300/200" class="card-img"><div class="card-body"><div class="product-name">Law Firm</div><div class="product-desc">Trustworthy legal layout.</div><div class="product-price">$480</div><button class="btn-order" onclick="openOrderModal('Law Firm')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/web15/300/200" class="card-img"><div class="card-body"><div class="product-name">Event Page</div><div class="product-desc">Conference or meetup.</div><div class="product-price">$280</div><button class="btn-order" onclick="openOrderModal('Event Page')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/web16/300/200" class="card-img"><div class="card-body"><div class="product-name">Crypto Dashboard</div><div class="product-desc">Finance tracking UI.</div><div class="product-price">$900</div><button class="btn-order" onclick="openOrderModal('Crypto Dashboard')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/web17/300/200" class="card-img"><div class="card-body"><div class="product-name">Streaming UI</div><div class="product-desc">Video platform design.</div><div class="product-price">$750</div><button class="btn-order" onclick="openOrderModal('Streaming UI')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/web18/300/200" class="card-img"><div class="card-body"><div class="product-name">Non-Profit</div><div class="product-desc">Donation and cause.</div><div class="product-price">$220</div><button class="btn-order" onclick="openOrderModal('Non-Profit')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/web19/300/200" class="card-img"><div class="card-body"><div class="product-name">Real Estate</div><div class="product-desc">Property listing site.</div><div class="product-price">$850</div><button class="btn-order" onclick="openOrderModal('Real Estate')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/web20/300/200" class="card-img"><div class="card-body"><div class="product-name">Job Board</div><div class="product-desc">Employment listing.</div><div class="product-price">$580</div><button class="btn-order" onclick="openOrderModal('Job Board')">Order Now</button></div></div>
+            </div>
+        </section>
+
+        <!-- ================= SHOES STORE ================= -->
+        <section id="shoes" class="store-section">
+            <h2 class="section-title">Shoes Store</h2>
+            <div class="grid">
+                <div class="card"><img src="https://picsum.photos/seed/shoe1/300/200" class="card-img"><div class="card-body"><div class="product-name">Runner X1</div><div class="product-desc">Lightweight running shoes.</div><div class="product-price">$120</div><button class="btn-order" onclick="openOrderModal('Runner X1')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/shoe2/300/200" class="card-img"><div class="card-body"><div class="product-name">Urban High</div><div class="product-desc">Street style high tops.</div><div class="product-price">$90</div><button class="btn-order" onclick="openOrderModal('Urban High')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/shoe3/300/200" class="card-img"><div class="card-body"><div class="product-name">Trail Blazer</div><div class="product-desc">Rugged outdoor hiking.</div><div class="product-price">$140</div><button class="btn-order" onclick="openOrderModal('Trail Blazer')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/shoe4/300/200" class="card-img"><div class="card-body"><div class="product-name">Formal Leather</div><div class="product-desc">Classic Oxford style.</div><div class="product-price">$180</div><button class="btn-order" onclick="openOrderModal('Formal Leather')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/shoe5/300/200" class="card-img"><div class="card-body"><div class="product-name">Sprint Pro</div><div class="product-desc">Track and field spikes.</div><div class="product-price">$110</div><button class="btn-order" onclick="openOrderModal('Sprint Pro')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/shoe6/300/200" class="card-img"><div class="card-body"><div class="product-name">Canvas Slip</div><div class="product-desc">Easy wear casuals.</div><div class="product-price">$45</div><button class="btn-order" onclick="openOrderModal('Canvas Slip')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/shoe7/300/200" class="card-img"><div class="card-body"><div class="product-name">Basketball Star</div><div class="product-desc">Court grip technology.</div><div class="product-price">$160</div><button class="btn-order" onclick="openOrderModal('Basketball Star')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/shoe8/300/200" class="card-img"><div class="card-body"><div class="product-name">Golf Classic</div><div class="product-desc">Soft spike comfort.</div><div class="product-price">$130</div><button class="btn-order" onclick="openOrderModal('Golf Classic')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/shoe9/300/200" class="card-img"><div class="card-body"><div class="product-name">Skate Vibe</div><div class="product-desc">Durable flat sole.</div><div class="product-price">$75</div><button class="btn-order" onclick="openOrderModal('Skate Vibe')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/shoe10/300/200" class="card-img"><div class="card-body"><div class="product-name">Cross Train</div><div class="product-desc">Gym versatility.</div><div class="product-price">$100</div><button class="btn-order" onclick="openOrderModal('Cross Train')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/shoe11/300/200" class="card-img"><div class="card-body"><div class="product-name">Loafer Luxe</div><div class="product-desc">Premium suede.</div><div class="product-price">$200</div><button class="btn-order" onclick="openOrderModal('Loafer Luxe')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/shoe12/300/200" class="card-img"><div class="card-body"><div class="product-name">Walking Air</div><div class="product-desc">Maximum cushioning.</div><div class="product-price">$95</div><button class="btn-order" onclick="openOrderModal('Walking Air')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/shoe13/300/200" class="card-img"><div class="card-body"><div class="product-name">Tennis Master</div><div class="product-desc">Clay court ready.</div><div class="product-price">$125</div><button class="btn-order" onclick="openOrderModal('Tennis Master')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/shoe14/300/200" class="card-img"><div class="card-body"><div class="product-name">Retro 90s</div><div class="product-desc">Vintage comeback.</div><div class="product-price">$110</div><button class="btn-order" onclick="openOrderModal('Retro 90s')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/shoe15/300/200" class="card-img"><div class="card-body"><div class="product-name">Future Walk</div><div class="product-desc">Modern aesthetic.</div><div class="product-price">$150</div><button class="btn-order" onclick="openOrderModal('Future Walk')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/shoe16/300/200" class="card-img"><div class="card-body"><div class="product-name">Boot Tough</div><div class="product-desc">Steel toe work boot.</div><div class="product-price">$175</div><button class="btn-order" onclick="openOrderModal('Boot Tough')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/shoe17/300/200" class="card-img"><div class="card-body"><div class="product-name">Slip On Moc</div><div class="product-desc">Driving comfort.</div><div class="product-price">$85</div><button class="btn-order" onclick="openOrderModal('Slip On Moc')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/shoe18/300/200" class="card-img"><div class="card-body"><div class="product-name">Neon Runner</div><div class="product-desc">Night run visibility.</div><div class="product-price">$115</div><button class="btn-order" onclick="openOrderModal('Neon Runner')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/shoe19/300/200" class="card-img"><div class="card-body"><div class="product-name">Cloud Step</div><div class="product-desc">Foam technology.</div><div class="product-price">$135</div><button class="btn-order" onclick="openOrderModal('Cloud Step')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/shoe20/300/200" class="card-img"><div class="card-body"><div class="product-name">Desert Sand</div><div class="product-desc">Suede boot style.</div><div class="product-price">$190</div><button class="btn-order" onclick="openOrderModal('Desert Sand')">Order Now</button></div></div>
+            </div>
+        </section>
+
+        <!-- ================= PHONE STORE ================= -->
+        <section id="phone" class="store-section">
+            <h2 class="section-title">Phone Store</h2>
+            <div class="grid">
+                <div class="card"><img src="https://picsum.photos/seed/ph1/300/200" class="card-img"><div class="card-body"><div class="product-name">Smart Phone A</div><div class="product-desc">5G capable, fast.</div><div class="product-price">$699</div><button class="btn-order" onclick="openOrderModal('Smart Phone A')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/ph2/300/200" class="card-img"><div class="card-body"><div class="product-name">Smart Phone B</div><div class="product-desc">Best camera phone.</div><div class="product-price">$999</div><button class="btn-order" onclick="openOrderModal('Smart Phone B')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/ph3/300/200" class="card-img"><div class="card-body"><div class="product-name">Budget King</div><div class="product-desc">Great value daily.</div><div class="product-price">$199</div><button class="btn-order" onclick="openOrderModal('Budget King')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/ph4/300/200" class="card-img"><div class="card-body"><div class="product-name">Gamer Pro</div><div class="product-desc">120Hz display.</div><div class="product-price">$799</div><button class="btn-order" onclick="openOrderModal('Gamer Pro')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/ph5/300/200" class="card-img"><div class="card-body"><div class="product-name">Mini Compact</div><div class="product-desc">Small but mighty.</div><div class="product-price">$599</div><button class="btn-order" onclick="openOrderModal('Mini Compact')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/ph6/300/200" class="card-img"><div class="card-body"><div class="product-name">Fold X</div><div class="product-desc">Innovative foldable.</div><div class="product-price">$1499</div><button class="btn-order" onclick="openOrderModal('Fold X')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/ph7/300/200" class="card-img"><div class="card-body"><div class="product-name">Rugged Tough</div><div class="product-desc">Waterproof shell.</div><div class="product-price">$350</div><button class="btn-order" onclick="openOrderModal('Rugged Tough')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/ph8/300/200" class="card-img"><div class="card-body"><div class="product-name">Lite Version</div><div class="product-desc">Lightweight OS.</div><div class="product-price">$250</div><button class="btn-order" onclick="openOrderModal('Lite Version')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/ph9/300/200" class="card-img"><div class="card-body"><div class="product-name">Ultra Max</div><div class="product-desc">Top tier specs.</div><div class="product-price">$1199</div><button class="btn-order" onclick="openOrderModal('Ultra Max')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/ph10/300/200" class="card-img"><div class="card-body"><div class="product-name">Snap Kid</div><div class="product-desc">Durable for kids.</div><div class="product-price">$120</div><button class="btn-order" onclick="openOrderModal('Snap Kid')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/ph11/300/200" class="card-img"><div class="card-body"><div class="product-name">Senior Simple</div><div class="product-desc">Big buttons, clear sound.</div><div class="product-price">$80</div><button class="btn-order" onclick="openOrderModal('Senior Simple')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/ph12/300/200" class="card-img"><div class="card-body"><div class="product-name">Studio Phone</div><div class="product-desc">Audio focused.</div><div class="product-price">$899</div><button class="btn-order" onclick="openOrderModal('Studio Phone')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/ph13/300/200" class="card-img"><div class="card-body"><div class="product-name">Business Elite</div><div class="product-desc">Security first.</div><div class="product-price">$1099</div><button class="btn-order" onclick="openOrderModal('Business Elite')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/ph14/300/200" class="card-img"><div class="card-body"><div class="product-name">Vision Pro</div><div class="product-desc">AR capabilities.</div><div class="product-price">$1299</div><button class="btn-order" onclick="openOrderModal('Vision Pro')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/ph15/300/200" class="card-img"><div class="card-body"><div class="product-name">Eco Green</div><div class="product-desc">Recycled materials.</div><div class="product-price">$550</div><button class="btn-order" onclick="openOrderModal('Eco Green')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/ph16/300/200" class="card-img"><div class="card-body"><div class="product-name">Neo Retro</div><div class="product-desc">Classic look modern tech.</div><div class="product-price">$450</div><button class="btn-order" onclick="openOrderModal('Neo Retro')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/ph17/300/200" class="card-img"><div class="card-body"><div class="product-name">Thin Air</div><div class="product-desc">Thinnest profile.</div><div class="product-price">$850</div><button class="btn-order" onclick="openOrderModal('Thin Air')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/ph18/300/200" class="card-img"><div class="card-body"><div class="product-name">Power Bank</div><div class="product-desc">Massive battery.</div><div class="product-price">$600</div><button class="btn-order" onclick="openOrderModal('Power Bank')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/ph19/300/200" class="card-img"><div class="card-body"><div class="product-name">Selfie Star</div><div class="product-desc">Best front camera.</div><div class="product-price">$400</div><button class="btn-order" onclick="openOrderModal('Selfie Star')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/ph20/300/200" class="card-img"><div class="card-body"><div class="product-name">Night Owl</div><div class="product-desc">Low light master.</div><div class="product-price">$750</div><button class="btn-order" onclick="openOrderModal('Night Owl')">Order Now</button></div></div>
+            </div>
+        </section>
+
+        <!-- ================= LAPTOP STORE ================= -->
+        <section id="laptop" class="store-section">
+            <h2 class="section-title">Laptop Store</h2>
+            <div class="grid">
+                <div class="card"><img src="https://picsum.photos/seed/lap1/300/200" class="card-img"><div class="card-body"><div class="product-name">ProBook 15</div><div class="product-desc">Workhorse machine.</div><div class="product-price">$1200</div><button class="btn-order" onclick="openOrderModal('ProBook 15')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/lap2/300/200" class="card-img"><div class="card-body"><div class="product-name">Air Slim</div><div class="product-desc">Ultra portable.</div><div class="product-price">$999</div><button class="btn-order" onclick="openOrderModal('Air Slim')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/lap3/300/200" class="card-img"><div class="card-body"><div class="product-name">Gamer Z</div><div class="product-desc">RGB and GPU power.</div><div class="product-price">$1500</div><button class="btn-order" onclick="openOrderModal('Gamer Z')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/lap4/300/200" class="card-img"><div class="card-body"><div class="product-name">Studio 4K</div><div class="product-desc">Color accurate screen.</div><div class="product-price">$2200</div><button class="btn-order" onclick="openOrderModal('Studio 4K')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/lap5/300/200" class="card-img"><div class="card-body"><div class="product-name">Student Lite</div><div class="product-desc">Budget friendly.</div><div class="product-price">$450</div><button class="btn-order" onclick="openOrderModal('Student Lite')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/lap6/300/200" class="card-img"><div class="card-body"><div class="product-name">Titan 17</div><div class="product-desc">Desktop replacement.</div><div class="product-price">$2500</div><button class="btn-order" onclick="openOrderModal('Titan 17')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/lap7/300/200" class="card-img"><div class="card-body"><div class="product-name">Netbook Mini</div><div class="product-desc">Tiny travel companion.</div><div class="product-price">$300</div><button class="btn-order" onclick="openOrderModal('Netbook Mini')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/lap8/300/200" class="card-img"><div class="card-body"><div class="product-name">Dev Station</div><div class="product-desc">32GB RAM ready.</div><div class="product-price">$1800</div><button class="btn-order" onclick="openOrderModal('Dev Station')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/lap9/300/200" class="card-img"><div class="card-body"><div class="product-name">Convertible X</div><div class="product-desc">2-in-1 touchscreen.</div><div class="product-price">$850</div><button class="btn-order" onclick="openOrderModal('Convertible X')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/lap10/300/200" class="card-img"><div class="card-body"><div class="product-name">Chrome OS</div><div class="product-desc">Fast web browsing.</div><div class="product-price">$280</div><button class="btn-order" onclick="openOrderModal('Chrome OS')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/lap11/300/200" class="card-img"><div class="card-body"><div class="product-name">Creator Lab</div><div class="product-desc">Video editing beast.</div><div class="product-price">$2400</div><button class="btn-order" onclick="openOrderModal('Creator Lab')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/lap12/300/200" class="card-img"><div class="card-body"><div class="product-name">Stealth Mode</div><div class="product-desc">Matte black finish.</div><div class="product-price">$1600</div><button class="btn-order" onclick="openOrderModal('Stealth Mode')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/lap13/300/200" class="card-img"><div class="card-body"><div class="product-name">Rugged Book</div><div class="product-desc">Military grade.</div><div class="product-price">$2100</div><button class="btn-order" onclick="openOrderModal('Rugged Book')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/lap14/300/200" class="card-img"><div class="card-body"><div class="product-name">Linux Tux</div><div class="product-desc">Pre-installed Linux.</div><div class="product-price">$950</div><button class="btn-order" onclick="openOrderModal('Linux Tux')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/lap15/300/200" class="card-img"><div class="card-body"><div class="product-name">Vision Pro</div><div class="product-desc">OLED screen.</div><div class="product-price">$2800</div><button class="btn-order" onclick="openOrderModal('Vision Pro')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/lap16/300/200" class="card-img"><div class="card-body"><div class="product-name">Office Home</div><div class="product-desc">Standard productivity.</div><div class="product-price">$600</div><button class="btn-order" onclick="openOrderModal('Office Home')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/lap17/300/200" class="card-img"><div class="card-body"><div class="product-name">Music Pro</div><div class="product-desc">High audio quality.</div><div class="product-price">$1300</div><button class="btn-order" onclick="openOrderModal('Music Pro')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/lap18/300/200" class="card-img"><div class="card-body"><div class="product-name">Retro Key</div><div class="product-desc">Mechanical keyboard.</div><div class="product-price">$1100</div><button class="btn-order" onclick="openOrderModal('Retro Key')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/lap19/300/200" class="card-img"><div class="card-body"><div class="product-name">Solar Panel</div><div class="product-desc">Solar charging edge.</div><div class="product-price">$1900</div><button class="btn-order" onclick="openOrderModal('Solar Panel')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/lap20/300/200" class="card-img"><div class="card-body"><div class="product-name">Edge Gaming</div><div class="product-desc">Thin gamer laptop.</div><div class="product-price">$1700</div><button class="btn-order" onclick="openOrderModal('Edge Gaming')">Order Now</button></div></div>
+            </div>
+        </section>
+
+        <!-- ================= CLOTHES STORE ================= -->
+        <section id="clothes" class="store-section">
+            <h2 class="section-title">Clothes Store</h2>
+            <div class="grid">
+                <div class="card"><img src="https://picsum.photos/seed/cl1/300/200" class="card-img"><div class="card-body"><div class="product-name">Basic Tee</div><div class="product-desc">100% Cotton.</div><div class="product-price">$25</div><button class="btn-order" onclick="openOrderModal('Basic Tee')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/cl2/300/200" class="card-img"><div class="card-body"><div class="product-name">Denim Jeans</div><div class="product-desc">Classic fit blue.</div><div class="product-price">$60</div><button class="btn-order" onclick="openOrderModal('Denim Jeans')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/cl3/300/200" class="card-img"><div class="card-body"><div class="product-name">Hoodie Zip</div><div class="product-desc">Warm and cozy.</div><div class="product-price">$55</div><button class="btn-order" onclick="openOrderModal('Hoodie Zip')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/cl4/300/200" class="card-img"><div class="card-body"><div class="product-name">Summer Dress</div><div class="product-desc">Floral pattern.</div><div class="product-price">$45</div><button class="btn-order" onclick="openOrderModal('Summer Dress')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/cl5/300/200" class="card-img"><div class="card-body"><div class="product-name">Suit Jacket</div><div class="product-desc">Formal black.</div><div class="product-price">$150</div><button class="btn-order" onclick="openOrderModal('Suit Jacket')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/cl6/300/200" class="card-img"><div class="card-body"><div class="product-name">Gym Shorts</div><div class="product-desc">Breathable fabric.</div><div class="product-price">$30</div><button class="btn-order" onclick="openOrderModal('Gym Shorts')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/cl7/300/200" class="card-img"><div class="card-body"><div class="product-name">Winter Coat</div><div class="product-desc">Heavy insulation.</div><div class="product-price">$120</div><button class="btn-order" onclick="openOrderModal('Winter Coat')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/cl8/300/200" class="card-img"><div class="card-body"><div class="product-name">Polo Shirt</div><div class="product-desc">Casual collar.</div><div class="product-price">$35</div><button class="btn-order" onclick="openOrderModal('Polo Shirt')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/cl9/300/200" class="card-img"><div class="card-body"><div class="product-name">Leather Jacket</div><div class="product-desc">Biker style.</div><div class="product-price">$200</div><button class="btn-order" onclick="openOrderModal('Leather Jacket')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/cl10/300/200" class="card-img"><div class="card-body"><div class="product-name">Skinny Jeans</div><div class="product-desc">Ripped style.</div><div class="product-price">$65</div><button class="btn-order" onclick="openOrderModal('Skinny Jeans')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/cl11/300/200" class="card-img"><div class="card-body"><div class="product-name">Sweater</div><div class="product-desc">Wool blend.</div><div class="product-price">$70</div><button class="btn-order" onclick="openOrderModal('Sweater')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/cl12/300/200" class="card-img"><div class="card-body"><div class="product-name">Tank Top</div><div class="product-desc">Summer essential.</div><div class="product-price">$15</div><button class="btn-order" onclick="openOrderModal('Tank Top')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/cl13/300/200" class="card-img"><div class="card-body"><div class="product-name">Blazer</div><div class="product-desc">Office chic.</div><div class="product-price">$95</div><button class="btn-order" onclick="openOrderModal('Blazer')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/cl14/300/200" class="card-img"><div class="card-body"><div class="product-name">Joggers</div><div class="product-desc">Comfort fit.</div><div class="product-price">$40</div><button class="btn-order" onclick="openOrderModal('Joggers')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/cl15/300/200" class="card-img"><div class="card-body"><div class="product-name">Evening Gown</div><div class="product-desc">Elegant silk.</div><div class="product-price">$300</div><button class="btn-order" onclick="openOrderModal('Evening Gown')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/cl16/300/200" class="card-img"><div class="card-body"><div class="product-name">Tracksuit</div><div class="product-desc">Matching set.</div><div class="product-price">$80</div><button class="btn-order" onclick="openOrderModal('Tracksuit')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/cl17/300/200" class="card-img"><div class="card-body"><div class="product-name">Flannel Shirt</div><div class="product-desc">Plaid pattern.</div><div class="product-price">$45</div><button class="btn-order" onclick="openOrderModal('Flannel Shirt')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/cl18/300/200" class="card-img"><div class="card-body"><div class="product-name">Raincoat</div><div class="product-desc">Waterproof.</div><div class="product-price">$85</div><button class="btn-order" onclick="openOrderModal('Raincoat')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/cl19/300/200" class="card-img"><div class="card-body"><div class="product-name">Cardigan</div><div class="product-desc">Button down.</div><div class="product-price">$50</div><button class="btn-order" onclick="openOrderModal('Cardigan')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/cl20/300/200" class="card-img"><div class="card-body"><div class="product-name">Cargo Pants</div><div class="product-desc">Many pockets.</div><div class="product-price">$55</div><button class="btn-order" onclick="openOrderModal('Cargo Pants')">Order Now</button></div></div>
+            </div>
+        </section>
+
+        <!-- ================= ACCESSORIES STORE ================= -->
+        <section id="accessories" class="store-section">
+            <h2 class="section-title">Accessories Store</h2>
+            <div class="grid">
+                <div class="card"><img src="https://picsum.photos/seed/acc1/300/200" class="card-img"><div class="card-body"><div class="product-name">Gold Watch</div><div class="product-desc">Luxury timepiece.</div><div class="product-price">$2500</div><button class="btn-order" onclick="openOrderModal('Gold Watch')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/acc2/300/200" class="card-img"><div class="card-body"><div class="product-name">Leather Belt</div><div class="product-desc">Genuine leather.</div><div class="product-price">$40</div><button class="btn-order" onclick="openOrderModal('Leather Belt')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/acc3/300/200" class="card-img"><div class="card-body"><div class="product-name">Sunglasses</div><div class="product-desc">UV protection.</div><div class="product-price">$120</div><button class="btn-order" onclick="openOrderModal('Sunglasses')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/acc4/300/200" class="card-img"><div class="card-body"><div class="product-name">Silk Scarf</div><div class="product-desc">Soft texture.</div><div class="product-price">$35</div><button class="btn-order" onclick="openOrderModal('Silk Scarf')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/acc5/300/200" class="card-img"><div class="card-body"><div class="product-name">Backpack</div><div class="product-desc">Travel size.</div><div class="product-price">$80</div><button class="btn-order" onclick="openOrderModal('Backpack')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/acc6/300/200" class="card-img"><div class="card-body"><div class="product-name">Wallet</div><div class="product-desc">Slim bi-fold.</div><div class="product-price">$50</div><button class="btn-order" onclick="openOrderModal('Wallet')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/acc7/300/200" class="card-img"><div class="card-body"><div class="product-name">Hat Cap</div><div class="product-desc">Snapback style.</div><div class="product-price">$25</div><button class="btn-order" onclick="openOrderModal('Hat Cap')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/acc8/300/200" class="card-img"><div class="card-body"><div class="product-name">Pearl Necklace</div><div class="product-desc">Elegant jewelry.</div><div class="product-price">$300</div><button class="btn-order" onclick="openOrderModal('Pearl Necklace')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/acc9/300/200" class="card-img"><div class="card-body"><div class="product-name">Gloves</div><div class="product-desc">Winter wool.</div><div class="product-price">$20</div><button class="btn-order" onclick="openOrderModal('Gloves')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/acc10/300/200" class="card-img"><div class="card-body"><div class="product-name">Tie</div><div class="product-desc">Silk strip.</div><div class="product-price">$30</div><button class="btn-order" onclick="openOrderModal('Tie')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/acc11/300/200" class="card-img"><div class="card-body"><div class="product-name">Bracelet</div><div class="product-desc">Silver chain.</div><div class="product-price">$60</div><button class="btn-order" onclick="openOrderModal('Bracelet')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/acc12/300/200" class="card-img"><div class="card-body"><div class="product-name">Ear Rings</div><div class="product-desc">Stud diamonds.</div><div class="product-price">$150</div><button class="btn-order" onclick="openOrderModal('Ear Rings')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/acc13/300/200" class="card-img"><div class="card-body"><div class="product-name">Handbag</div><div class="product-desc">Designer tote.</div><div class="product-price">$220</div><button class="btn-order" onclick="openOrderModal('Handbag')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/acc14/300/200" class="card-img"><div class="card-body"><div class="product-name">Socks Pack</div><div class="product-desc">Cotton 3-pack.</div><div class="product-price">$15</div><button class="btn-order" onclick="openOrderModal('Socks Pack')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/acc15/300/200" class="card-img"><div class="card-body"><div class="product-name">Ring</div><div class="product-desc">Gold band.</div><div class="product-price">$400</div><button class="btn-order" onclick="openOrderModal('Ring')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/acc16/300/200" class="card-img"><div class="card-body"><div class="product-name">Hair Band</div><div class="product-desc">Elastic hold.</div><div class="product-price">$10</div><button class="btn-order" onclick="openOrderModal('Hair Band')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/acc17/300/200" class="card-img"><div class="card-body"><div class="product-name">Keychain</div><div class="product-desc">Metal design.</div><div class="product-price">$12</div><button class="btn-order" onclick="openOrderModal('Keychain')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/acc18/300/200" class="card-img"><div class="card-body"><div class="product-name">Luggage Tag</div><div class="product-desc">Leather identity.</div><div class="product-price">$18</div><button class="btn-order" onclick="openOrderModal('Luggage Tag')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/acc19/300/200" class="card-img"><div class="card-body"><div class="product-name">Pins Set</div><div class="product-desc">Decorative enamel.</div><div class="product-price">$22</div><button class="btn-order" onclick="openOrderModal('Pins Set')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/acc20/300/200" class="card-img"><div class="card-body"><div class="product-name">Mask</div><div class="product-desc">Protective style.</div><div class="product-price">$8</div><button class="btn-order" onclick="openOrderModal('Mask')">Order Now</button></div></div>
+            </div>
+        </section>
+
+        <!-- ================= ELECTRONICS STORE ================= -->
+        <section id="electronics" class="store-section">
+            <h2 class="section-title">Electronics Store</h2>
+            <div class="grid">
+                <div class="card"><img src="https://picsum.photos/seed/elec1/300/200" class="card-img"><div class="card-body"><div class="product-name">Smart TV 55"</div><div class="product-desc">4K UHD Display.</div><div class="product-price">$499</div><button class="btn-order" onclick="openOrderModal('Smart TV 55\"')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/elec2/300/200" class="card-img"><div class="card-body"><div class="product-name">Bluetooth Speaker</div><div class="product-desc">Waterproof bass.</div><div class="product-price">$80</div><button class="btn-order" onclick="openOrderModal('Bluetooth Speaker')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/elec3/300/200" class="card-img"><div class="card-body"><div class="product-name">Wireless Headphones</div><div class="product-desc">Noise cancelling.</div><div class="product-price">$199</div><button class="btn-order" onclick="openOrderModal('Wireless Headphones')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/elec4/300/200" class="card-img"><div class="card-body"><div class="product-name">Smart Watch</div><div class="product-desc">Fitness tracker.</div><div class="product-price">$250</div><button class="btn-order" onclick="openOrderModal('Smart Watch')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/elec5/300/200" class="card-img"><div class="card-body"><div class="product-name">Tablet Pro</div><div class="product-desc">10 inch screen.</div><div class="product-price">$329</div><button class="btn-order" onclick="openOrderModal('Tablet Pro')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/elec6/300/200" class="card-img"><div class="card-body"><div class="product-name">Gaming Console</div><div class="product-desc">Next gen graphics.</div><div class="product-price">$499</div><button class="btn-order" onclick="openOrderModal('Gaming Console')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/elec7/300/200" class="card-img"><div class="card-body"><div class="product-name">4K Monitor</div><div class="product-desc">27 inch IPS.</div><div class="product-price">$350</div><button class="btn-order" onclick="openOrderModal('4K Monitor')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/elec8/300/200" class="card-img"><div class="card-body"><div class="product-name">Mechanical Key</div><div class="product-desc">RGB Backlit.</div><div class="product-price">$120</div><button class="btn-order" onclick="openOrderModal('Mechanical Key')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/elec9/300/200" class="card-img"><div class="card-body"><div class="product-name">Wireless Mouse</div><div class="product-desc">Ergonomic design.</div><div class="product-price">$50</div><button class="btn-order" onclick="openOrderModal('Wireless Mouse')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/elec10/300/200" class="card-img"><div class="card-body"><div class="product-name">Power Bank</div><div class="product-desc">20000 mAh.</div><div class="product-price">$40</div><button class="btn-order" onclick="openOrderModal('Power Bank')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/elec11/300/200" class="card-img"><div class="card-body"><div class="product-name">Drone Camera</div><div class="product-desc">4K aerial shots.</div><div class="product-price">$800</div><button class="btn-order" onclick="openOrderModal('Drone Camera')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/elec12/300/200" class="card-img"><div class="card-body"><div class="product-name">VR Headset</div><div class="product-desc">Immersive reality.</div><div class="product-price">$300</div><button class="btn-order" onclick="openOrderModal('VR Headset')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/elec13/300/200" class="card-img"><div class="card-body"><div class="product-name">Smart Hub</div><div class="product-desc">Home automation.</div><div class="product-price">$90</div><button class="btn-order" onclick="openOrderModal('Smart Hub')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/elec14/300/200" class="card-img"><div class="card-body"><div class="product-name">E-Reader</div><div class="product-desc">Eye comfort screen.</div><div class="product-price">$140</div><button class="btn-order" onclick="openOrderModal('E-Reader')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/elec15/300/200" class="card-img"><div class="card-body"><div class="product-name">Action Cam</div><div class="product-desc">Waterproof sport.</div><div class="product-price">$220</div><button class="btn-order" onclick="openOrderModal('Action Cam')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/elec16/300/200" class="card-img"><div class="card-body"><div class="product-name">Router Wifi 6</div><div class="product-desc">High speed net.</div><div class="product-price">$130</div><button class="btn-order" onclick="openOrderModal('Router Wifi 6')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/elec17/300/200" class="card-img"><div class="card-body"><div class="product-name">Webcam 4K</div><div class="product-desc">Streaming quality.</div><div class="product-price">$100</div><button class="btn-order" onclick="openOrderModal('Webcam 4K')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/elec18/300/200" class="card-img"><div class="card-body"><div class="product-name">Projector</div><div class="product-desc">Home cinema.</div><div class="product-price">$450</div><button class="btn-order" onclick="openOrderModal('Projector')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/elec19/300/200" class="card-img"><div class="card-body"><div class="product-name">Printer All-In-One</div><div class="product-desc">Wireless printing.</div><div class="product-price">$180</div><button class="btn-order" onclick="openOrderModal('Printer All-In-One')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/elec20/300/200" class="card-img"><div class="card-body"><div class="product-name">Scanner Doc</div><div class="product-desc">High resolution.</div><div class="product-price">$160</div><button class="btn-order" onclick="openOrderModal('Scanner Doc')">Order Now</button></div></div>
+            </div>
+        </section>
+
+        <!-- ================= JERSEY STORE ================= -->
+        <section id="jersey" class="store-section">
+            <h2 class="section-title">Jersey Store</h2>
+            <div class="grid">
+                <div class="card"><img src="https://picsum.photos/seed/jer1/300/200" class="card-img"><div class="card-body"><div class="product-name">Home Kit 23/24</div><div class="product-desc">Official team wear.</div><div class="product-price">$90</div><button class="btn-order" onclick="openOrderModal('Home Kit 23/24')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/jer2/300/200" class="card-img"><div class="card-body"><div class="product-name">Away Kit Blue</div><div class="product-desc"> breathable mesh.</div><div class="product-price">$90</div><button class="btn-order" onclick="openOrderModal('Away Kit Blue')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/jer3/300/200" class="card-img"><div class="card-body"><div class="product-name">Third Kit Black</div><div class="product-desc">Limited edition.</div><div class="product-price">$95</div><button class="btn-order" onclick="openOrderModal('Third Kit Black')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/jer4/300/200" class="card-img"><div class="card-body"><div class="product-name">Goalkeeper Green</div><div class="product-desc">Padded protection.</div><div class="product-price">$100</div><button class="btn-order" onclick="openOrderModal('Goalkeeper Green')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/jer5/300/200" class="card-img"><div class="card-body"><div class="product-name">Training Top</div><div class="product-desc">Practice jersey.</div><div class="product-price">$50</div><button class="btn-order" onclick="openOrderModal('Training Top')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/jer6/300/200" class="card-img"><div class="card-body"><div class="product-name">Vintage 1990</div><div class="product-desc">Retro classic.</div><div class="product-price">$120</div><button class="btn-order" onclick="openOrderModal('Vintage 1990')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/jer7/300/200" class="card-img"><div class="card-body"><div class="product-name">Player #10</div><div class="product-desc">Custom name print.</div><div class="product-price">$110</div><button class="btn-order" onclick="openOrderModal('Player #10')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/jer8/300/200" class="card-img"><div class="card-body"><div class="product-name">Messi Style</div><div class="product-desc">Argentina colors.</div><div class="product-price">$105</div><button class="btn-order" onclick="openOrderModal('Messi Style')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/jer9/300/200" class="card-img"><div class="card-body"><div class="product-name">Ronaldo Style</div><div class="product-desc">Portugal colors.</div><div class="product-price">$105</div><button class="btn-order" onclick="openOrderModal('Ronaldo Style')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/jer10/300/200" class="card-img"><div class="card-body"><div class="product-name">NBA Lakers</div><div class="product-desc">Purple and Gold.</div><div class="product-price">$115</div><button class="btn-order" onclick="openOrderModal('NBA Lakers')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/jer11/300/200" class="card-img"><div class="card-body"><div class="product-name">NBA Bulls</div><div class="product-desc">Red and Black.</div><div class="product-price">$115</div><button class="btn-order" onclick="openOrderModal('NBA Bulls')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/jer12/300/200" class="card-img"><div class="card-body"><div class="product-name">NFL Patriots</div><div class="product-desc">Blue jersey.</div><div class="product-price">$120</div><button class="btn-order" onclick="openOrderModal('NFL Patriots')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/jer13/300/200" class="card-img"><div class="card-body"><div class="product-name">Rugby Union</div><div class="product-desc">Strong cotton.</div><div class="product-price">$85</div><button class="btn-order" onclick="openOrderModal('Rugby Union')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/jer14/300/200" class="card-img"><div class="card-body"><div class="product-name">Cricket Whites</div><div class="product-desc">Traditional test.</div><div class="product-price">$70</div><button class="btn-order" onclick="openOrderModal('Cricket Whites')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/jer15/300/200" class="card-img"><div class="card-body"><div class="product-name">Baseball Yankees</div><div class="product-desc">Pinstripes.</div><div class="product-price">$110</div><button class="btn-order" onclick="openOrderModal('Baseball Yankees')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/jer16/300/200" class="card-img"><div class="card-body"><div class="product-name">Hockey Jersey</div><div class="product-desc">Loose fit.</div><div class="product-price">$95</div><button class="btn-order" onclick="openOrderModal('Hockey Jersey')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/jer17/300/200" class="card-img"><div class="card-body"><div class="product-name">Soccer Retro</div><div class="product-desc">90s aesthetic.</div><div class="product-price">$80</div><button class="btn-order" onclick="openOrderModal('Soccer Retro')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/jer18/300/200" class="card-img"><div class="card-body"><div class="product-name">Cycling Jersey</div><div class="product-desc">Aero fit.</div><div class="product-price">$75</div><button class="btn-order" onclick="openOrderModal('Cycling Jersey')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/jer19/300/200" class="card-img"><div class="card-body"><div class="product-name">Basketball Swingman</div><div class="product-desc">Fan gear.</div><div class="product-price">$90</div><button class="btn-order" onclick="openOrderModal('Basketball Swingman')">Order Now</button></div></div>
+                <div class="card"><img src="https://picsum.photos/seed/jer20/300/200" class="card-img"><div class="card-body"><div class="product-name">Custom Print</div><div class="product-desc">Your name here.</div><div class="product-price">$100</div><button class="btn-order" onclick="openOrderModal('Custom Print')">Order Now</button></div></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2023 Shadow Order. All Rights Reserved.</p>
+        <p style="font-size: 0.9rem; margin-top: 10px; opacity: 0.8;">Optimized for PC & Mobile</p>
+    </footer>
+
+    <!-- ================= ORDER MODAL ================= -->
+    <div class="modal-overlay" id="orderModal">
+        <div class="modal">
+            <button class="close-btn" onclick="closeOrderModal()">&times;</button>
+            <h2>Place Order</h2>
+            <form id="mailForm" onsubmit="sendMail(event)">
+                <div class="form-group">
+                    <label>Selected Product</label>
+                    <input type="text" id="productName" class="form-control" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="fullName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="email" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" id="location" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="phone" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Quantity</label>
+                    <input type="number" id="quantity" class="form-control" min="1" value="1" required>
+                </div>
+                <button type="submit" class="btn-submit">Send Order via Email</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= MESSAGE MODAL ================= -->
+    <div class="modal-overlay" id="contactModal">
+        <div class="modal">
+            <button class="close-btn" onclick="closeContactModal()">&times;</button>
+            <h2>Contact Us</h2>
+            <form id="messageForm" onsubmit="sendMessage(event)">
+                <div class="form-group">
+                    <label>Your Name</label>
+                    <input type="text" id="msgName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Your Email</label>
+                    <input type="email" id="msgEmail" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Subject</label>
+                    <input type="text" id="msgSubject" class="form-control" placeholder="Inquiry about..." required>
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea id="msgBody" class="form-control" placeholder="How can we help?" required></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Send Message</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">Opening email client...</div>
+
     <script>
-        /**
-         * APPLICATION LOGIC
-         */
-        const app = {
-            // Data
-            products: [
-                {
-                    id: 1,
-                    name: "Premium Data Plan (50GB)",
-                    price: 500,
-                    image: "https://picsum.photos/seed/data1/400/300"
-                },
-                {
-                    id: 2,
-                    name: "Online Course Access",
-                    price: 1200,
-                    image: "https://picsum.photos/seed/course2/400/300"
-                },
-                {
-                    id: 3,
-                    name: "Digital Gift Card",
-                    price: 300,
-                    image: "https://picsum.photos/seed/gift3/400/300"
-                },
-                {
-                    id: 4,
-                    name: "Software License Key",
-                    price: 2500,
-                    image: "https://picsum.photos/seed/soft4/400/300"
-                }
-            ],
+        /* =========================================
+           SCRIPT.JS
+           ========================================= */
+
+        // 1. Category Switching
+        function switchStore(storeId, btnElement) {
+            const sections = document.querySelectorAll('.store-section');
+            sections.forEach(sec => sec.classList.remove('active'));
+            document.getElementById(storeId).classList.add('active');
+
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
             
-            // Current transaction state
-            currentTransaction: {
-                productName: '',
-                amount: 0
-            },
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
 
-            // Initialize
-            init: function() {
-                this.renderProducts();
-                this.setupEventListeners();
-                
-                // Initialize EmailJS with YOUR public key
-                // IMPORTANT: Replace 'YOUR_PUBLIC_KEY' with your actual EmailJS Public Key
-                try {
-                    emailjs.init("YOUR_PUBLIC_KEY"); 
-                } catch (e) {
-                    console.warn("EmailJS not initialized. Please add your Public Key.");
-                }
-            },
+        // 2. Order Modal Logic
+        function openOrderModal(productName) {
+            document.getElementById('productName').value = productName;
+            document.getElementById('orderModal').classList.add('open');
+        }
 
-            // Render Product Grid
-            renderProducts: function() {
-                const grid = document.getElementById('products-grid');
-                grid.innerHTML = this.products.map(product => `
-                    <div class="product-card">
-                        <img src="${product.image}" alt="${product.name}" class="product-image">
-                        <div class="product-info">
-                            <h3>${product.name}</h3>
-                            <div class="product-price">ETB ${product.price}</div>
-                            <div class="product-actions">
-                                <button class="btn btn-full" onclick="app.startCheckout(${product.id})">
-                                    Pay with Telebirr
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                `).join('');
-            },
+        function closeOrderModal() {
+            document.getElementById('orderModal').classList.remove('open');
+        }
 
-            // Setup Event Listeners
-            setupEventListeners: function() {
-                // "I Have Paid" button toggles the form
-                document.getElementById('btn-have-paid').addEventListener('click', () => {
-                    const form = document.getElementById('confirmation-form');
-                    const btn = document.getElementById('btn-have-paid');
-                    
-                    if (form.classList.contains('visible')) {
-                        form.classList.remove('visible');
-                        btn.textContent = "I Have Paid";
-                    } else {
-                        form.classList.add('visible');
-                        btn.textContent = "Cancel";
-                        // Scroll to form
-                        form.scrollIntoView({ behavior: 'smooth' });
-                    }
-                });
+        // 3. Contact Modal Logic
+        function openContactModal() {
+            document.getElementById('contactModal').classList.add('open');
+        }
 
-                // File input change handler for file name display
-                document.getElementById('input-screenshot').addEventListener('change', function(e) {
-                    const fileNameDisplay = document.getElementById('file-name');
-                    if (this.files && this.files.length > 0) {
-                        fileNameDisplay.textContent = "Selected: " + this.files[0].name;
-                        fileNameDisplay.style.color = "var(--success)";
-                    } else {
-                        fileNameDisplay.textContent = "";
-                    }
-                });
+        function closeContactModal() {
+            document.getElementById('contactModal').classList.remove('open');
+        }
 
-                // Form Submission
-                document.getElementById('payment-form').addEventListener('submit', (e) => {
-                    e.preventDefault();
-                    this.submitPayment();
-                });
-            },
-
-            // Navigation: Switch to Payment View
-            showStore: function() {
-                document.getElementById('store-view').classList.add('active');
-                document.getElementById('payment-view').classList.remove('active');
-                window.scrollTo(0,0);
-            },
-
-            // Navigation: Switch to Payment View with Data
-            showPayment: function() {
-                document.getElementById('store-view').classList.remove('active');
-                document.getElementById('payment-view').classList.add('active');
-                window.scrollTo(0,0);
-            },
-
-            // Action: User clicked Buy
-            startCheckout: function(productId) {
-                const product = this.products.find(p => p.id === productId);
-                if (!product) return;
-
-                this.currentTransaction = {
-                    productName: product.name,
-                    amount: product.price
-                };
-
-                // Update Payment View DOM
-                document.getElementById('checkout-product-name').textContent = product.name;
-                document.getElementById('checkout-amount').textContent = `ETB ${product.price}`;
-                document.getElementById('input-product-name').value = product.name;
-                document.getElementById('input-amount').value = product.price;
-
-                // Switch view
-                this.showPayment();
-            },
-
-            // Action: Submit Form & Email
-            submitPayment: function() {
-                const name = document.getElementById('input-name').value;
-                const phone = document.getElementById('input-phone').value;
-                const productName = this.currentTransaction.productName;
-                const amount = this.currentTransaction.amount;
-                const fileInput = document.getElementById('input-screenshot');
-                
-                // Basic validation
-                if (!name || !phone) {
-                    this.showToast('Error', 'Please fill in all required fields.', 'error');
-                    return;
-                }
-
-                // Prepare Email Params
-                const templateParams = {
-                    to_email: "pedu0817@gmail.com",
-                    customer_name: name,
-                    customer_phone: phone,
-                    product_name: productName,
-                    amount: amount,
-                    message: `Customer claims Telebirr payment sent to 0900667569`,
-                    has_screenshot: fileInput.files.length > 0 ? "Yes" : "No"
-                };
-
-                // Show loading state on button
-                const submitBtn = document.querySelector('#payment-form button[type="submit"]');
-                const originalText = submitBtn.textContent;
-                submitBtn.textContent = "Processing...";
-                submitBtn.disabled = true;
-
-                // Send Email
-                // SERVICE_ID and TEMPLATE_ID must be configured in your EmailJS dashboard
-                emailjs.send('service_x13cyt4', 'template_0cz4yuh', templateParams)
-                    .then(function() {
-                        app.showToast('Success', 'Payment received! We will verify your transaction shortly.', 'success');
-                        // Reset form after delay
-                        setTimeout(() => {
-                            app.showStore();
-                            document.getElementById('payment-form').reset();
-                            document.getElementById('confirmation-form').classList.remove('visible');
-                            document.getElementById('btn-have-paid').textContent = "I Have Paid";
-                            document.getElementById('file-name').textContent = "";
-                        }, 3000);
-                    }, function(error) {
-                        console.error('FAILED...', error);
-                        // Fallback for demo purposes if keys aren't set
-                        app.showToast('Demo Mode', 'EmailJS not configured. (Simulated Success)', 'success');
-                         setTimeout(() => {
-                            app.showStore();
-                            document.getElementById('payment-form').reset();
-                        }, 2000);
-                    })
-                    .finally(() => {
-                        submitBtn.textContent = originalText;
-                        submitBtn.disabled = false;
-                    });
-            },
-
-            // UI Helper: Toast Notification
-            showToast: function(title, message, type) {
-                const toast = document.getElementById('toast');
-                document.getElementById('toast-title').textContent = title;
-                document.getElementById('toast-message').textContent = message;
-                
-                toast.className = `toast show ${type}`;
-                
-                setTimeout(() => {
-                    toast.classList.remove('show');
-                }, 4000);
+        // 4. Close modals on clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal-overlay')) {
+                event.target.classList.remove('open');
             }
-        };
+        }
 
-        // Run App
-        document.addEventListener('DOMContentLoaded', () => {
-            app.init();
-        });
+        // 5. Toast Notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.style.display = 'block';
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        }
 
+        // 6. Send Order Mail
+        function sendMail(event) {
+            event.preventDefault();
+            const product = document.getElementById('productName').value;
+            const name = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+            const location = document.getElementById('location').value;
+            const phone = document.getElementById('phone').value;
+            const quantity = document.getElementById('quantity').value;
+
+            const subject = encodeURIComponent("New Order - Shadow Order");
+            const body = encodeURIComponent(
+                "Hello Shadow Order,\n\n" +
+                "I would like to place an order:\n" +
+                "--------------------------------\n" +
+                "Product: " + product + "\n" +
+                "Quantity: " + quantity + "\n" +
+                "--------------------------------\n" +
+                "Customer Details:\n" +
+                "Name: " + name + "\n" +
+                "Email: " + email + "\n" +
+                "Phone: " + phone + "\n" +
+                "Location: " + location + "\n\n" +
+                "Please confirm availability."
+            );
+            
+            const link = document.createElement('a');
+            link.href = `mailto:pksa31283@gmail.com?subject=${subject}&body=${body}`;
+            link.click();
+            
+            showToast("Opening your email app...");
+            closeOrderModal();
+            document.getElementById('mailForm').reset();
+        }
+
+        // 7. Send Message Mail
+        function sendMessage(event) {
+            event.preventDefault();
+            const name = document.getElementById('msgName').value;
+            const email = document.getElementById('msgEmail').value;
+            const subject = document.getElementById('msgSubject').value;
+            const message = document.getElementById('msgBody').value;
+
+            const mailSubject = encodeURIComponent("Inquiry: " + subject);
+            const mailBody = encodeURIComponent(
+                "Name: " + name + "\n" +
+                "Email: " + email + "\n\n" +
+                "Message:\n" + message
+            );
+
+            const link = document.createElement('a');
+            link.href = `mailto:pksa31283@gmail.com?subject=${mailSubject}&body=${mailBody}`;
+            link.click();
+            
+            showToast("Opening your email app...");
+            closeContactModal();
+            document.getElementById('messageForm').reset();
+        }
     </script>
 </body>
 </html>
